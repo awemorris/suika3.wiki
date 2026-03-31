@@ -1,7 +1,7 @@
 Welcome to the suika3 wiki!
 
 **For all users:**
-* [NovelML Syntax Reference]
+* [NovelML Syntax Reference](NovelML-Syntax-Reference.d)
 * [NovelML Tag Reference](tag.md)
 
 **For advanced users:**
