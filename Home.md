@@ -1,15 +1,16 @@
 Welcome to the suika3 wiki!
 
 **For all users:**
+* [Getting Started Guide](Getting-Started-Guide)
 * [NovelML Syntax Reference](NovelML-Syntax-Reference)
-* [NovelML Tag Reference](tag.md)
+* [NovelML Tag Reference](NovelML-Tag-Reference)
 
 **For advanced users:**
-* [SuikaScript Syntax Reference(suikascript-syntax.md)]
-* [SuikaScript API Reference](api.md)
+* [SuikaScript Syntax Reference](SuikaScript-Syntax-Reference)
+* [SuikaScript API Reference](SuikaScript-API-Reference)
 
 **For developers who create Suika3 plugins:**
-* [Plugin Development Reference](plugin.md)
+* [Plugin Development Reference](Plugin-Development-Reference)
 
 **For developers who build Suika3 from the source code:**
-* [Build Instruction](build.md)
+* [Build Instructions](Build-Instructions)
