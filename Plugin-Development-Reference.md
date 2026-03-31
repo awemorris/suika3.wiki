@@ -44,3 +44,9 @@ func start() {
     Suika.loadPluin("testplugin");
 }
 ```
+
+In `start.novel`:
+```
+[testplugintag]
+```
+
