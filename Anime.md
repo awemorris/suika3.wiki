@@ -1,4 +1,4 @@
-Anime is a feature to play layer-based animations by the [@anime](reference.html#anime) command.
+Anime is a feature to play layer-based animations by the anime tag.
 
 ## Anime File
 
