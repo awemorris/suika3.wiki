@@ -7,6 +7,8 @@ Welcome to the suika3 wiki!
 * [System Menu](System-Menu)
 * [GUI](GUI)
 * [Anime](Anime)
+* [Lip Sync](Lip-Sync)
+* [Eye Blink](Eye-Blink)
 
 **For advanced users:**
 * [SuikaScript Syntax Reference](SuikaScript-Syntax-Reference)
