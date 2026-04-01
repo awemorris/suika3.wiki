@@ -4,6 +4,7 @@ Welcome to the suika3 wiki!
 * [Getting Started Guide](Getting-Started-Guide)
 * [NovelML Syntax Reference](NovelML-Syntax-Reference)
 * [NovelML Tag Reference](NovelML-Tag-Reference)
+* [System Menu](System-Menu)
 
 **For advanced users:**
 * [SuikaScript Syntax Reference](SuikaScript-Syntax-Reference)
