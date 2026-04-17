@@ -9,6 +9,7 @@ Welcome to the suika3 wiki!
 * [Anime](Anime)
 * [Lip Sync](Lip-Sync)
 * [Eye Blink](Eye-Blink)
+* [NVL Mode](NVL-Mode)
 
 **For advanced users:**
 * [Ray Syntax Reference](SuikaScript-Syntax-Reference)
