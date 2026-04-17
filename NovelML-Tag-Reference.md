@@ -6,8 +6,8 @@ Suika3 Tag Reference
 | Tag Name                    | Description                                                        |
 |-----------------------------|--------------------------------------------------------------------|
 | [anime](#anime)             | Loads and runs an animation file.                                  |
-| [bg](bg)                    | Changes the background image with a fading effect.                 |
-| [bgm](bgm)                  | Plays a background music file (Ogg Vorbis format).                 |
+| [bg](#bg)                   | Changes the background image with a fading effect.                 |
+| [bgm](#bgm)                 | Plays a background music file (Ogg Vorbis format).                 |
 | [callmacro](#callmacro)     | Calls a defined macro.                                             |
 | [ch](#ch)                   | Shows or hides characters with detailed layer parameters.          |
 | [chapter](#chapter)         | Sets a chapter name.                                               |
@@ -26,6 +26,7 @@ Suika3 Tag Reference
 | [layer](#layer)             | Loads/unloads images or sets parameters for specific layers.       |
 | [load](#load)               | Loads a NovelML file and can jump to a specific label.             |
 | [move](#move)               | Animates character layers over a specified time.                   |
+| [pencil](#pencil)           | Draw a text on a layer.                                            |
 | [returnmacro](#returnmacro) | Returns from a macro execution.                                    |
 | [se](#se)                   | Plays a sound effect file (Ogg Vorbis format).                     |
 | [set](#set)                 | Sets a variable value (all variables are treated as text).         |
@@ -473,15 +474,22 @@ In Suika3, **all variables are treated as text strings**, but they can be compar
 
 # Clear a variable by setting it to an empty string
 [set name="flag_event_01" value=""]
+
+# Add 1 to var1.
+[set name="var1" value1="${var1}" op="+" value2="1"]
+
 ```
 
 ### Arguments
 
-| Argument | Omissible     | Description                              | Notes                                                               |
-|----------|---------------|------------------------------------------|---------------------------------------------------------------------|
-| `name`   | No            | The unique name of the variable.         | Use alphanumeric characters and underscores for best compatibility. |
-| `value`  | No            | The content to store in the variable.    | Remember: everything is stored as a string!                         |
-| `global` | Yes (`false`) | Make the flag global.                    | Global variables are for achievement flags e.g., "Saw ED1".         |
+| Argument | Omissible     | Description                                 | Notes                                                               |
+|----------|---------------|---------------------------------------------|---------------------------------------------------------------------|
+| `name`   | No            | The unique name of the variable.            | Use alphanumeric characters and underscores for best compatibility. |
+| `value`  | Yes           | The content to store in the variable.       | Remember: everything is stored as a string!                         |
+| `value1` | Yes           | The operand 1 for opcode.                   |                                                                     |
+| `value2` | Yes           | The operand 2 for opcode.                   |                                                                     |
+| `op`     | Yes           | The opcode. (`+`, `-`, `*`, `/`, `//`, `%`) |                                                                     |
+| `global` | Yes (`false`) | Make the flag global.                       | Global variables are for achievement flags e.g., "Saw ED1".         |
 
 ### Tips
 
@@ -722,12 +730,14 @@ It can show the main dialogue or narration, and optionally display a character's
 | `text`           | No        | The message content to be displayed.             |                                                  |
 | `text-<locale>`  | Yes       | The message content to be displayed. (localized) |                                                  |
 | `voice`          | Yes       | The voice file.                                  |                                                  |
-| `voice-<locale>` | Yes       | The voice file. (localized)                                  |                                      |
+| `voice-<locale>` | Yes       | The voice file. (localized)                      |                                                  |
 | `name`           | Yes       | The character's name to display in the name box. | If omitted, the name box will usually be hidden. |
+| `action`         | Yes       | For NVL mode and manual show/hide.               |                                                  |
+| `space`          | Yes       | For NVL mode.                                    |                                                  |
 
 ### Localization
 
-For example, if the user OS environment is set to Japanese, `text1-ja` is preferred instead of `text1`.
+For example, if the user OS environment is set to Japanese, `text-ja` is preferred instead of `text`.
 
 | Suffix      | Language                                 |
 |-------------|------------------------------------------|
@@ -758,8 +768,8 @@ preferred. The same mechanism is applied to Spanish and French. Note
 that there is no fallback from Traditional Chinese to Simplified
 Chinese.
 
-For example, if the user locale is `en-AU`, the following priority is applied:
-* 1. text-en-au
+For example, if the user locale is `en-GB`, the following priority is applied:
+* 1. text-en-gb
 * 2. text-en
 * 3. text
 
@@ -781,6 +791,111 @@ The following are currently not supported but planned to be supported.
 | -si         | Sinhala                                  |
 | -ar         | Arabic (RTL)                             |
 | -fa         | Persian (RTL)                            |
+
+### Actions
+
+You can use special parameters in the `text` tag.
+
+```
+# Clear the message box.
+[text action="clear"]
+
+# Clear the message box and show it.
+[text action="new"]
+
+# Show the message box.
+[text action="show"]
+
+# Hide the message box.
+[text action="hide"]
+```
+
+### NVL Mode
+
+You can enter the NVL mode by setting some config.
+
+```
+[text action="hide"]
+[wait time="0.3"] # Wait for the message box to hide.
+[config name="game.novel" value="true"]
+[config name="msgbox.image" value="system/message/msgbox-nvl.png"]
+[config name="msgbox.x" value="0"]
+[config name="msgbox.y" value="0"]
+[config name="msgbox.margin.line" value="60"]
+[config name="namebox.enable" value="false"]
+[config name="choose.box1.idle" value="system/choose/nvl.png"]
+[config name="choose.box1.hover" value="system/choose/nvl.png"]
+[config name="choose.box1.idle_anime" value="system/choose/idle-nvl.anime"]
+[config name="choose.box1.hover_anime" value="system/choose/hover-nvl.anime"]
+[config name="choose.box2.idle" value="system/choose/nvl.png"]
+[config name="choose.box2.hover" value="system/choose/nvl.png"]
+[config name="choose.box2.idle_anime" value="system/choose/idle-nvl.anime"]
+[config name="choose.box2.hover_anime" value="system/choose/hover-nvl.anime"]
+[config name="choose.box3.idle" value="system/choose/nvl.png"]
+[config name="choose.box3.hover" value="system/choose/nvl.png"]
+[config name="choose.box3.idle_anime" value="system/choose/idle-nvl.anime"]
+[config name="choose.box3.hover_anime" value="system/choose/hover-nvl.anime"]
+[config name="click.move" value="true"]
+[text action="clear"]
+```
+
+You can go back to ADV mode by resetting the config.
+
+```
+[text action="hide"]
+[wait time="0.3"] # Wait for the message box to hide.
+[config name="game.novel" value="false"]
+[config name="msgbox.image" value="system/message/msgbox.png"]
+[config name="msgbox.x" value="0"]
+[config name="msgbox.y" value="520"]
+[config name="msgbox.margin.line" value="40"]
+[config name="namebox.enable" value="true"]
+[config name="choose.box1.idle" value="system/choose/idle.png"]
+[config name="choose.box1.hover" value="system/choose/hover.png"]
+[config name="choose.box1.idle_anime" value="system/choose/idle.anime"]
+[config name="choose.box1.hover_anime" value="system/choose/hover.anime"]
+[config name="choose.box2.idle" value="system/choose/idle.png"]
+[config name="choose.box2.hover" value="system/choose/hover.png"]
+[config name="choose.box2.idle_anime" value="system/choose/idle.anime"]
+[config name="choose.box2.hover_anime" value="system/choose/hover.anime"]
+[config name="choose.box3.idle" value="system/choose/idle.png"]
+[config name="choose.box3.hover" value="system/choose/hover.png"]
+[config name="choose.box3.idle_anime" value="system/choose/idle.anime"]
+[config name="choose.box3.hover_anime" value="system/choose/hover.anime"]
+[config name="click.move" value="false"]
+```
+
+In NVM mode, you can control text messages like this:
+
+```
+# New page.
+[text action="clear"]
+[text text="Hello, this is NVL mode test."]
+[text text="NVL mode has a fullscreen-styled message box."]
+[text text="By default, each text tag will do a line feed."]
+[text text="To continue a paragraph,"]
+[text text="specify the space parameter." space=" "]
+
+# New page.
+[text action="clear"]
+[text text="Please clear the message box explicitly."]
+```
+
+### Voice
+
+If the current language is `en-us`, a voice file will resolved in the following order:
+
+1. `voice-en-us` parameter
+2. `voice/en-us/` + `voice` parameter
+3. `voice-en` parameter
+4. `voice/en/` + `voice` parameter
+5. `voice` parameter
+
+If the current language is `ja`, a voice file will resolved in the following order:
+
+1. `voice-ja` parameter
+2. `voice/ja/` + `voice` parameter
+3. `voice` parameter
 
 ### Tips
 
@@ -1405,6 +1520,68 @@ It is perfect for creating sliding effects, zooming in on characters, or rotatin
 
 ---
 
+## `pencil`
+
+Pencil
+
+Draw a text on a layer.
+
+### Basic Usage
+
+```
+[pencil layer="bg" font-size="30" text="Hello, World!"]
+```
+
+### Arguments
+
+| Argument      | Omissible        | Description              |
+|---------------|------------------|--------------------------|
+| text          | No               | Text to draw.            |
+| layer         | Yes (`text1`)    | Layer name.              |
+| font-type     | Yes (`0`)        | Font selection. (0-3)    |
+| font-size     | Yes (`16`)       | Font size.               |
+| color         | Yes (`#000000`)  | Font color.              |
+| outline-width | Yes (`0`)        | Font outline width.      |
+| outline-color | Yes (`#ffffff`)  | Font outline color.      |
+| line-margin   | Yes              | Line margin.             |
+| char-margin   | Yes (`0`)        | Character margin.        |
+| x             | Yes (`0`)        | Drawing area X position. |
+| y             | Yes (`0`)        | Drawing area Y position. |
+| width         | Yes              | Drawing area width.      |
+| height        | Yes              | Drawing area height.     |
+
+## Supported Layer Name
+
+|Layer Name       |Description                              |
+|-----------------|-----------------------------------------|
+|bg               |Background Image                         |
+|bg2              |Background Image 2                       |
+|efb1             |Back Effect 1                            |
+|efb2             |Back Effect 2                            |
+|efb3             |Back Effect 3                            |
+|efb4             |Back Effect 4                            |
+|chb              |Center-Back Character                    |
+|chl              |Left Character                           |
+|chlc             |Left-Center Character                    |
+|chr              |Right Character                          |
+|chrc             |Right-Center Character                   |
+|chc              |Center Character                         |
+|eff1             |Front Effect 1                           |
+|eff2             |Front Effect 2                           |
+|eff3             |Front Effect 3                           |
+|eff4             |Front Effect 4                           |
+|chf              |Face Character                           |
+|text1            |Text Layer 1                             |
+|text2            |Text Layer 2                             |
+|text3            |Text Layer 3                             |
+|text4            |Text Layer 4                             |
+|text5            |Text Layer 5                             |
+|text6            |Text Layer 6                             |
+|text7            |Text Layer 7                             |
+|text8            |Text Layer 8                             |
+
+---
+
 ## `returnmacro`
 
 Return from Macro
@@ -1529,3 +1706,4 @@ It is essential for controlling the pacing of visual transitions, creating drama
 
 **User Experience**:
 * Be careful not to make `[wait]` times too long (like more than 3 seconds) without a visual reason, or the player might think the game has frozen!
+
