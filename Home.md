@@ -13,7 +13,7 @@ Welcome to the suika3 wiki!
 **For advanced users:**
 * [Ray Syntax Reference](SuikaScript-Syntax-Reference)
 * [Ray Novel API Reference](Ray-Novel-API-Reference)
-* [Ray Low-Level API Reference](Ray-Low-Level-API-Reference)
+* [Ray Low-Level API Reference](Ray-Low‐Level-API-Reference)
 * [Plugin Development Reference](Plugin-Development-Reference)
 
 **For developers who build Suika3 from the source code:**
