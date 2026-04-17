@@ -1,7 +1,14 @@
+Ray High Level API Reference
+============================
+
+The `High Level API (Engine.*)` is designed for Visual Novel creation.
+
+Every API function takes one parameter.
+The parameter must be a dictionary and arguments must be stored as key-and-value pairs.
+
 ## Index
 
 * Fundamental
-    * [Suika.print()](#suikaprint)
     * [Suika.loadPlugin()](#suikaloadplugin)
 * Config
     * [Suika.setConfig()](#suikasetconfig)
@@ -89,7 +96,6 @@
     * [Suika.getLastEnglishTagIndex()](#suikagetlastenglishtagindex)
     * [Suika.clearLastEnglishTagIndex()](#suikaclearlastenglishtagindex)
     * [Suika.getLastTagName()](#suikagetlasttagname)
-
 * Image
     * [Suika.createImageFromFile()](#suikacreateimagefromfile)
     * [Suika.createImage()](#suikacreateimage)
@@ -186,6 +192,7 @@
     * [Suika.isSysBtnPointed()](#suikaisysbtnpointed)
     * [Suika.isSysBtnClicked()](#suikaisysbtnclicked)
 * Text
+    * [Suika.drawTextOnLayer()](#suikadrawtextonlayer)
     * [Suika.getStringWidth()](#suikagetstringwidth)
     * [Suika.getStringHeight()](#suikagetstringheight)
     * [Suika.drawGlyph()](#suikadrawglyph)
@@ -309,25 +316,11 @@
 
 ---
 
-## Suika.print()
-
-Print a debug message.
-
-### Parameters (Direct)
-
-| Parameter | Type   | Description     |
-|-----------|--------|-----------------|
-| msg       | Any    | Value to print. |
-
-### Return
-
-No return.
-
----
-
 ## Suika.loadPlugin()
 
-Load a plugin.
+Loads a plugin.
+
+Only this API takes a non-dictionary argument.
 
 ### Parameters (Direct)
 
@@ -374,7 +367,7 @@ Integer that represents a number of config keys.
 
 ## Suika.getConfigKey()
 
-Get a config key for index.
+Get a config key's index.
 
 ### Parameters (Dictionary)
 
@@ -3145,6 +3138,34 @@ No parameters.
 ### Return
 
 Returns a boolean value.
+
+---
+
+## Suika.drawTextOnLayer()
+
+Draw a text on a specified layer.
+
+### Parameters (Dictionary)
+
+| Parameter    | Type    | Description               |
+|--------------|---------|---------------------------|
+| layer        | Integer | Target stage layer index. |
+| fontType     | Integer | Font selection index.     |
+| fontSize     | Integer | Size of the font.         |
+| color        | Integer | Color.                    |
+| outlineWidth | Integer | Outline width.            |
+| outlineColor | Integer | Outline color.            |
+| lineMargin   | Integer | Line margin.              |
+| charMargin   | Integer | Character margin.         |
+| x            | Integer | Bounding box X position.  |
+| y            | Integer | Bounding box Y position.  |
+| width        | Integer | Bounding box width.       |
+| height       | Integer | Bounding box height.      |
+| text         | String  | Text.                     |
+
+### Return
+
+No return.
 
 ---
 
